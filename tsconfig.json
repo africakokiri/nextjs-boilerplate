@@ -20,9 +20,9 @@
     ],
     "paths": {
       "@app/*": ["./src/app/*"],
-      "@api/*": ["./src/api/*"],
-      "@domain/*": ["./src/domains/*"],
-      "@assembler/*": ["./src/assemblers/*"],
+      "@rpc/*": ["./src/rpc/*"],
+      "@domains/*": ["./src/domains/*"],
+      "@assemblers/*": ["./src/assemblers/*"],
       "@shared/*": ["./src/shared/*"],
     }
   },

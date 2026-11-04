@@ -47,9 +47,9 @@ const prettierConfig = {
   importOrder: [
     "server-only",
     "^@shared/(.*)$",
-    "^@api/(.*)$",
-    "^@assembler/(.*)$",
-    "^@domain/(.*)$",
+    "^@rpc/(.*)$",
+    "^@assemblers/(.*)$",
+    "^@domains/(.*)$",
     "^@app/(.*)$",
     "^[./]",
     "^react$",
