@@ -12,7 +12,7 @@ interface BarrelConfig {
 const config: BarrelConfig = {
   rootDir: join(process.cwd(), "src"),
 
-  targetLayers: ["domains", "assemblers", "shared"],
+  targetLayers: ["widgets", "features", "entities", "shared"],
 
   ignoredDirectories: new Set(["node_modules", ".next", ".git", "__tests__", "__mocks__"]),
 

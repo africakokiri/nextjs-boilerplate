@@ -21,8 +21,9 @@
     "paths": {
       "@app/*": ["./src/app/*"],
       "@rpc/*": ["./src/rpc/*"],
-      "@domains/*": ["./src/domains/*"],
-      "@assemblers/*": ["./src/assemblers/*"],
+      "@entities/*": ["./src/entities/*"],
+      "@features/*": ["./src/features/*"],
+      "@widgets/*": ["./src/widgets/*"],
       "@shared/*": ["./src/shared/*"],
     }
   },
