@@ -12,7 +12,7 @@ interface BarrelConfig {
 const config: BarrelConfig = {
   rootDir: join(process.cwd(), "src"),
 
-  targetLayers: ["widgets", "features", "entities", "shared"],
+  targetLayers: ["widgets", "features", "entities", "shared", "rpc"],
 
   ignoredDirectories: new Set(["node_modules", ".next", ".git", "__tests__", "__mocks__"]),
 
@@ -105,12 +105,14 @@ const collectExports = async (directoryPath: string, sliceRootPath: string): Pro
   return exports;
 };
 
-const generateSliceBarrel = async (slicePath: string): Promise<void> => {
+const generateSliceBarrel = async (slicePath: string, layerName: string): Promise<void> => {
   await removeNestedIndexes(slicePath, slicePath);
 
   const exports = await collectExports(slicePath, slicePath);
 
-  if (exports.length === 0) {
+  const isServerOnly: boolean = ["rpc", "engine"].includes(layerName);
+
+  if (exports.length === 0 && !isServerOnly) {
     return;
   }
 
@@ -118,7 +120,9 @@ const generateSliceBarrel = async (slicePath: string): Promise<void> => {
 
   const indexPath = join(slicePath, "index.ts");
 
-  await writeFile(indexPath, `${exports.join("\n")}\n`, "utf8");
+  const prefix: string = isServerOnly ? 'import "server-only";\n\n' : "";
+
+  await writeFile(indexPath, `${prefix}${exports.join("\n")}\n`, "utf8");
 
   console.log(`✓ ${relative(process.cwd(), indexPath)}`);
 };
@@ -149,7 +153,7 @@ const generateLayerBarrels = async (layerName: string): Promise<void> => {
       continue;
     }
 
-    await generateSliceBarrel(join(layerPath, entry.name));
+    await generateSliceBarrel(join(layerPath, entry.name), layerName);
   }
 };
 
